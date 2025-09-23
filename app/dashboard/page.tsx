@@ -52,9 +52,8 @@ export default function DashboardPage() {
 
     }, 5000); // Setiap 5 detik
 
-    // Penting: Hentikan interval saat komponen dilepas untuk menghindari memory leak
     return () => clearInterval(interval);
-  }, []); // [] berarti efek ini hanya berjalan sekali saat komponen dimuat
+  }, []);
 
   return (
     <div className="w-full">

@@ -30,9 +30,8 @@ export default function LoginPage() {
         throw new Error(data.message || 'Login failed!');
       }
 
-      // Jika sukses, redirect ke dashboard
       router.push('/dashboard');
-      router.refresh(); // Memastikan server-side state diperbarui
+      router.refresh();
 
     } catch (err: any) {
       setError(err.message);

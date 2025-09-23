@@ -2,7 +2,7 @@ import Sidebar from '@/app/components/Sidebar';
 import Header from '@/app/components/Header';
 
 export default function DashboardLayout({
-  children, // Ini adalah konten dari page.tsx
+  children, 
 }: {
   children: React.ReactNode;
 }) {

@@ -8,7 +8,6 @@ import { Calendar, Filter, Search } from 'lucide-react';
 
 // Data palsu (mock) untuk riwayat laporan
 const mockReportData: FraudAlert[] = [
-  // ... (Data lainnya bisa ditambahkan di sini)
   { id: '10', type: 'Waktu Parkir Tidak Wajar', location: 'Pintu Masuk Utara', vehiclePlate: 'DB 1122 CD', timestamp: new Date('2025-09-22T10:30:00'), riskLevel: 'Tinggi' },
   { id: '9', type: 'Ganti Plat Nomor', location: 'Lantai P1 Blok A', vehiclePlate: 'DB 3344 EF', timestamp: new Date('2025-09-22T09:15:00'), riskLevel: 'Sedang' },
   { id: '8', type: 'Akses Manual Darurat', location: 'Pintu Keluar Selatan', vehiclePlate: 'DB 5566 GH', timestamp: new Date('2025-09-21T18:05:00'), riskLevel: 'Rendah' },
