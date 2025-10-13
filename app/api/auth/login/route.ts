@@ -1,29 +1,68 @@
 // app/api/auth/login/route.ts
-
 import { NextResponse } from 'next/server';
-import { sign } from 'jsonwebtoken';
 import { cookies } from 'next/headers';
 
-const SECRET_KEY = process.env.JWT_SECRET || 'your-super-secret-key';
+const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:5000';
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-    const { username } = body; 
-    const loginUsername = username || 'DevUser';
+    const { email, password } = await request.json();
 
-    const token = sign({ username: loginUsername }, SECRET_KEY, { expiresIn: '1h' });
-    const cookieStore = await cookies();
-    cookieStore.set('auth_token', token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict',
-      maxAge: 3600,
-      path: '/',
+    if (!email || !password) {
+      return NextResponse.json(
+        { message: 'Email dan password harus diisi' },
+        { status: 400 }
+      );
+    }
+
+    // Kirim request ke backend Express
+    const response = await fetch(`${BACKEND_URL}/api/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ email, password }),
     });
 
-    return NextResponse.json({ message: 'Login berhasil (Mode Development)' });
+    const data = await response.json();
+
+    if (!response.ok) {
+      return NextResponse.json(
+        { message: data.message || 'Login gagal' },
+        { status: response.status }
+      );
+    }
+
+    // ✅ Set cookie di Next.js menggunakan cookies() API
+    const cookieStore = await cookies();
+    
+    if (data.user && data.user.token) {
+      cookieStore.set('auth_token', data.user.token, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
+        maxAge: 24 * 60 * 60, // 24 hours in seconds
+        path: '/',
+      });
+    }
+
+    // Return response tanpa token (karena sudah di cookie)
+    return NextResponse.json(
+      {
+        message: 'Login berhasil',
+        user: {
+          id: data.user.id,
+          email: data.user.email,
+          name: data.user.name,
+          role: data.user.role,
+        },
+      },
+      { status: 200 }
+    );
   } catch (error) {
-    return NextResponse.json({ message: 'Terjadi kesalahan server' }, { status: 500 });
+    console.error('Login error:', error);
+    return NextResponse.json(
+      { message: 'Terjadi kesalahan server' },
+      { status: 500 }
+    );
   }
 }

@@ -1,3 +1,5 @@
+// app/components/AlertCard
+
 import { FraudAlert } from "@/app/lib/types";
 import { Clock, Car, ShieldAlert, MapPin } from "lucide-react";
 

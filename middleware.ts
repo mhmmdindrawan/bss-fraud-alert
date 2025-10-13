@@ -1,5 +1,4 @@
 // middleware.ts
-
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
@@ -7,29 +6,27 @@ export function middleware(request: NextRequest) {
   const token = request.cookies.get('auth_token')?.value;
   const { pathname } = request.nextUrl;
 
-  // Jika belum login dan mencoba akses dashboard
-  if (!token && pathname.startsWith('/dashboard')) {
-    return NextResponse.redirect(new URL('/login', request.url));
+  // Public routes yang tidak perlu auth
+  const publicRoutes = ['/login'];
+  const isPublicRoute = publicRoutes.some(route => pathname.startsWith(route));
+
+  // Jika user belum login dan mencoba akses protected route
+  if (!token && !isPublicRoute && pathname !== '/') {
+    const loginUrl = new URL('/login', request.url);
+    return NextResponse.redirect(loginUrl);
   }
 
-  // Jika sudah login dan mencoba akses halaman login
-  if (token && pathname.startsWith('/login')) {
-    return NextResponse.redirect(new URL('/dashboard', request.url));
-  }
-
-  // Jika membuka halaman utama, arahkan sesuai status login
-  if (pathname === '/') {
-    if (token) {
-      return NextResponse.redirect(new URL('/dashboard', request.url));
-    } else {
-      return NextResponse.redirect(new URL('/login', request.url));
-    }
+  // Jika user sudah login dan mencoba akses login page
+  if (token && pathname === '/login') {
+    const dashboardUrl = new URL('/dashboard', request.url);
+    return NextResponse.redirect(dashboardUrl);
   }
 
   return NextResponse.next();
 }
 
 export const config = {
-  // Path yang akan diawasi oleh middleware
-  matcher: ['/', '/login', '/dashboard/:path*'],
-};
+  matcher: [
+    '/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+  ],
+}

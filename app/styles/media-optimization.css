@@ -1,0 +1,388 @@
+/* Media Optimization System */
+
+/* ===== RESPONSIVE IMAGES ===== */
+
+/* Base responsive image styles */
+.responsive-img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Responsive image with aspect ratio preservation */
+.responsive-img-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.responsive-img-container::before {
+  content: '';
+  display: block;
+  width: 100%;
+}
+
+/* Common aspect ratios */
+.aspect-16-9::before { padding-top: 56.25%; } /* 16:9 */
+.aspect-4-3::before { padding-top: 75%; } /* 4:3 */
+.aspect-1-1::before { padding-top: 100%; } /* 1:1 Square */
+.aspect-3-2::before { padding-top: 66.67%; } /* 3:2 */
+.aspect-21-9::before { padding-top: 42.86%; } /* 21:9 Ultrawide */
+
+.responsive-img-container img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Image fit options */
+.img-cover { object-fit: cover; }
+.img-contain { object-fit: contain; }
+.img-fill { object-fit: fill; }
+.img-scale-down { object-fit: scale-down; }
+
+/* Image position options */
+.img-center { object-position: center; }
+.img-top { object-position: top; }
+.img-bottom { object-position: bottom; }
+.img-left { object-position: left; }
+.img-right { object-position: right; }
+
+/* ===== LAZY LOADING ===== */
+
+/* Lazy loading placeholder */
+.lazy-img {
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  background-color: #f3f4f6;
+  background-image: linear-gradient(45deg, #e5e7eb 25%, transparent 25%), 
+                    linear-gradient(-45deg, #e5e7eb 25%, transparent 25%), 
+                    linear-gradient(45deg, transparent 75%, #e5e7eb 75%), 
+                    linear-gradient(-45deg, transparent 75%, #e5e7eb 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}
+
+.lazy-img.loaded {
+  opacity: 1;
+  background-image: none;
+}
+
+/* Loading spinner for images */
+.img-loading {
+  position: relative;
+  background-color: #f9fafb;
+}
+
+.img-loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2rem;
+  height: 2rem;
+  margin: -1rem 0 0 -1rem;
+  border: 2px solid #e5e7eb;
+  border-top: 2px solid #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ===== RESPONSIVE VIDEOS ===== */
+
+/* Responsive video container */
+.responsive-video {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  overflow: hidden;
+}
+
+.responsive-video iframe,
+.responsive-video video,
+.responsive-video embed,
+.responsive-video object {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Video aspect ratios */
+.video-16-9 { padding-bottom: 56.25%; }
+.video-4-3 { padding-bottom: 75%; }
+.video-1-1 { padding-bottom: 100%; }
+.video-21-9 { padding-bottom: 42.86%; }
+
+/* Native video element styling */
+.video-responsive {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+
+/* Video controls styling */
+.video-controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  padding: 1rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.responsive-video:hover .video-controls {
+  opacity: 1;
+}
+
+/* ===== PICTURE ELEMENT SUPPORT ===== */
+
+/* Picture element with fallback */
+.responsive-picture {
+  display: block;
+  width: 100%;
+}
+
+.responsive-picture img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ===== PERFORMANCE OPTIMIZATIONS ===== */
+
+/* Intersection Observer for lazy loading */
+.lazy-load {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.lazy-load.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Preload critical images */
+.preload-img {
+  content-visibility: auto;
+  contain-intrinsic-size: 300px 200px;
+}
+
+/* ===== RESPONSIVE BREAKPOINTS FOR MEDIA ===== */
+
+/* Mobile optimizations */
+@media (max-width: 767px) {
+  .responsive-img-container {
+    border-radius: 0.5rem;
+  }
+  
+  .responsive-video {
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+  
+  /* Smaller images on mobile to save bandwidth */
+  .mobile-img-small {
+    max-width: 280px;
+  }
+  
+  .mobile-img-medium {
+    max-width: 350px;
+  }
+}
+
+/* Tablet optimizations */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .responsive-img-container {
+    border-radius: 0.75rem;
+  }
+  
+  .responsive-video {
+    border-radius: 0.75rem;
+  }
+  
+  .tablet-img-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+}
+
+/* Desktop optimizations */
+@media (min-width: 1024px) {
+  .responsive-img-container {
+    border-radius: 1rem;
+  }
+  
+  .responsive-video {
+    border-radius: 1rem;
+  }
+  
+  .desktop-img-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  
+  /* Hover effects for desktop */
+  .img-hover-zoom {
+    transition: transform 0.3s ease;
+  }
+  
+  .img-hover-zoom:hover {
+    transform: scale(1.05);
+  }
+  
+  .img-hover-overlay {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .img-hover-overlay::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  .img-hover-overlay:hover::after {
+    opacity: 1;
+  }
+}
+
+/* ===== ACCESSIBILITY FEATURES ===== */
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .lazy-load,
+  .img-hover-zoom,
+  .video-controls {
+    transition: none;
+  }
+  
+  .lazy-img {
+    transition: none;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .img-loading::after {
+    border-color: #000;
+    border-top-color: #fff;
+  }
+  
+  .video-controls {
+    background: rgba(0, 0, 0, 0.9);
+  }
+}
+
+/* ===== UTILITY CLASSES ===== */
+
+/* Image loading states */
+.img-skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Error state for failed images */
+.img-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f3f4f6;
+  color: #6b7280;
+  font-size: 0.875rem;
+  min-height: 200px;
+}
+
+.img-error::before {
+  content: '🖼️ Image not available';
+}
+
+/* ===== MODERN IMAGE FORMATS ===== */
+
+/* WebP support detection */
+.webp .img-webp {
+  background-image: url('image.webp');
+}
+
+.no-webp .img-webp {
+  background-image: url('image.jpg');
+}
+
+/* AVIF support detection */
+.avif .img-avif {
+  background-image: url('image.avif');
+}
+
+.no-avif .img-avif {
+  background-image: url('image.webp');
+}
+
+/* ===== PRINT OPTIMIZATIONS ===== */
+
+@media print {
+  .responsive-video {
+    display: none;
+  }
+  
+  .responsive-img-container {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  
+  .lazy-img {
+    opacity: 1 !important;
+  }
+}
+
+/* ===== CONTAINER QUERIES FOR MEDIA ===== */
+
+@supports (container-type: inline-size) {
+  .media-container {
+    container-type: inline-size;
+  }
+
+  @container (min-width: 300px) {
+    .media-responsive-sm img {
+      border-radius: 0.25rem;
+    }
+  }
+
+  @container (min-width: 500px) {
+    .media-responsive-md img {
+      border-radius: 0.5rem;
+    }
+  }
+
+  @container (min-width: 700px) {
+    .media-responsive-lg img {
+      border-radius: 0.75rem;
+    }
+  }
+}

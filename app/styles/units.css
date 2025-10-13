@@ -1,0 +1,372 @@
+/* Relative Units System */
+
+/* ===== ROOT FONT SIZE SETUP ===== */
+:root {
+  /* Base font size - 16px default */
+  font-size: 16px;
+  
+  /* Responsive font scaling */
+  --font-scale-mobile: 0.875; /* 14px base on mobile */
+  --font-scale-tablet: 1; /* 16px base on tablet */
+  --font-scale-desktop: 1.125; /* 18px base on desktop */
+}
+
+/* Mobile font scaling */
+@media (max-width: 767px) {
+  :root {
+    font-size: calc(16px * var(--font-scale-mobile));
+  }
+}
+
+/* Tablet font scaling */
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    font-size: calc(16px * var(--font-scale-tablet));
+  }
+}
+
+/* Desktop font scaling */
+@media (min-width: 1024px) {
+  :root {
+    font-size: calc(16px * var(--font-scale-desktop));
+  }
+}
+
+/* ===== REM-BASED TYPOGRAPHY ===== */
+.text-xs-rem { font-size: 0.75rem; } /* 12px */
+.text-sm-rem { font-size: 0.875rem; } /* 14px */
+.text-base-rem { font-size: 1rem; } /* 16px */
+.text-lg-rem { font-size: 1.125rem; } /* 18px */
+.text-xl-rem { font-size: 1.25rem; } /* 20px */
+.text-2xl-rem { font-size: 1.5rem; } /* 24px */
+.text-3xl-rem { font-size: 1.875rem; } /* 30px */
+.text-4xl-rem { font-size: 2.25rem; } /* 36px */
+.text-5xl-rem { font-size: 3rem; } /* 48px */
+.text-6xl-rem { font-size: 3.75rem; } /* 60px */
+
+/* Line heights in rem */
+.leading-tight-rem { line-height: 1.25rem; }
+.leading-snug-rem { line-height: 1.375rem; }
+.leading-normal-rem { line-height: 1.5rem; }
+.leading-relaxed-rem { line-height: 1.625rem; }
+.leading-loose-rem { line-height: 2rem; }
+
+/* ===== EM-BASED SPACING ===== */
+/* Padding utilities with em */
+.p-xs-em { padding: 0.25em; }
+.p-sm-em { padding: 0.5em; }
+.p-md-em { padding: 0.75em; }
+.p-lg-em { padding: 1em; }
+.p-xl-em { padding: 1.25em; }
+.p-2xl-em { padding: 1.5em; }
+.p-3xl-em { padding: 2em; }
+
+.px-xs-em { padding-left: 0.25em; padding-right: 0.25em; }
+.px-sm-em { padding-left: 0.5em; padding-right: 0.5em; }
+.px-md-em { padding-left: 0.75em; padding-right: 0.75em; }
+.px-lg-em { padding-left: 1em; padding-right: 1em; }
+.px-xl-em { padding-left: 1.25em; padding-right: 1.25em; }
+.px-2xl-em { padding-left: 1.5em; padding-right: 1.5em; }
+
+.py-xs-em { padding-top: 0.25em; padding-bottom: 0.25em; }
+.py-sm-em { padding-top: 0.5em; padding-bottom: 0.5em; }
+.py-md-em { padding-top: 0.75em; padding-bottom: 0.75em; }
+.py-lg-em { padding-top: 1em; padding-bottom: 1em; }
+.py-xl-em { padding-top: 1.25em; padding-bottom: 1.25em; }
+.py-2xl-em { padding-top: 1.5em; padding-bottom: 1.5em; }
+
+/* Margin utilities with em */
+.m-xs-em { margin: 0.25em; }
+.m-sm-em { margin: 0.5em; }
+.m-md-em { margin: 0.75em; }
+.m-lg-em { margin: 1em; }
+.m-xl-em { margin: 1.25em; }
+.m-2xl-em { margin: 1.5em; }
+.m-3xl-em { margin: 2em; }
+
+.mx-xs-em { margin-left: 0.25em; margin-right: 0.25em; }
+.mx-sm-em { margin-left: 0.5em; margin-right: 0.5em; }
+.mx-md-em { margin-left: 0.75em; margin-right: 0.75em; }
+.mx-lg-em { margin-left: 1em; margin-right: 1em; }
+.mx-xl-em { margin-left: 1.25em; margin-right: 1.25em; }
+.mx-2xl-em { margin-left: 1.5em; margin-right: 1.5em; }
+
+.my-xs-em { margin-top: 0.25em; margin-bottom: 0.25em; }
+.my-sm-em { margin-top: 0.5em; margin-bottom: 0.5em; }
+.my-md-em { margin-top: 0.75em; margin-bottom: 0.75em; }
+.my-lg-em { margin-top: 1em; margin-bottom: 1em; }
+.my-xl-em { margin-top: 1.25em; margin-bottom: 1.25em; }
+.my-2xl-em { margin-top: 1.5em; margin-bottom: 1.5em; }
+
+/* Gap utilities with em */
+.gap-xs-em { gap: 0.25em; }
+.gap-sm-em { gap: 0.5em; }
+.gap-md-em { gap: 0.75em; }
+.gap-lg-em { gap: 1em; }
+.gap-xl-em { gap: 1.25em; }
+.gap-2xl-em { gap: 1.5em; }
+
+/* ===== VIEWPORT-BASED UNITS ===== */
+/* Full viewport dimensions */
+.h-screen-vh { height: 100vh; }
+.min-h-screen-vh { min-height: 100vh; }
+.max-h-screen-vh { max-height: 100vh; }
+
+.w-screen-vw { width: 100vw; }
+.min-w-screen-vw { min-width: 100vw; }
+.max-w-screen-vw { max-width: 100vw; }
+
+/* Fractional viewport units */
+.h-1/2-vh { height: 50vh; }
+.h-1/3-vh { height: 33.333vh; }
+.h-2/3-vh { height: 66.667vh; }
+.h-1/4-vh { height: 25vh; }
+.h-3/4-vh { height: 75vh; }
+
+.w-1/2-vw { width: 50vw; }
+.w-1/3-vw { width: 33.333vw; }
+.w-2/3-vw { width: 66.667vw; }
+.w-1/4-vw { width: 25vw; }
+.w-3/4-vw { width: 75vw; }
+
+/* Viewport minimum and maximum */
+.h-10-vh { height: 10vh; }
+.h-20-vh { height: 20vh; }
+.h-30-vh { height: 30vh; }
+.h-40-vh { height: 40vh; }
+.h-60-vh { height: 60vh; }
+.h-80-vh { height: 80vh; }
+.h-90-vh { height: 90vh; }
+
+.w-10-vw { width: 10vw; }
+.w-20-vw { width: 20vw; }
+.w-30-vw { width: 30vw; }
+.w-40-vw { width: 40vw; }
+.w-60-vw { width: 60vw; }
+.w-80-vw { width: 80vw; }
+.w-90-vw { width: 90vw; }
+
+/* ===== SCALABLE COMPONENTS ===== */
+/* Hero sections */
+.hero-height {
+  height: 100vh;
+  min-height: 500px;
+  max-height: 800px;
+}
+
+@media (max-width: 767px) {
+  .hero-height {
+    height: 70vh;
+    min-height: 400px;
+  }
+}
+
+/* Card components with scalable dimensions */
+.card-scalable {
+  width: 100%;
+  max-width: 400px;
+  min-height: 200px;
+  padding: 1.5em;
+  margin: 1em;
+}
+
+@media (max-width: 767px) {
+  .card-scalable {
+    padding: 1em;
+    margin: 0.5em;
+    min-height: 150px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .card-scalable {
+    padding: 2em;
+    margin: 1.5em;
+    min-height: 250px;
+  }
+}
+
+/* Modal/Dialog scalable */
+.modal-scalable {
+  width: 90vw;
+  max-width: 600px;
+  max-height: 90vh;
+  padding: 2em;
+}
+
+@media (max-width: 767px) {
+  .modal-scalable {
+    width: 95vw;
+    padding: 1em;
+    max-height: 95vh;
+  }
+}
+
+/* Navigation scalable */
+.nav-scalable {
+  height: 4rem; /* 64px */
+  padding: 0 1.5em;
+}
+
+@media (max-width: 767px) {
+  .nav-scalable {
+    height: 3.5rem; /* 56px */
+    padding: 0 1em;
+  }
+}
+
+@media (min-width: 1024px) {
+  .nav-scalable {
+    height: 4.5rem; /* 72px */
+    padding: 0 2em;
+  }
+}
+
+/* ===== FLUID TYPOGRAPHY ===== */
+/* Clamp-based fluid typography */
+.text-fluid-sm {
+  font-size: clamp(0.875rem, 2vw, 1rem);
+}
+
+.text-fluid-base {
+  font-size: clamp(1rem, 2.5vw, 1.125rem);
+}
+
+.text-fluid-lg {
+  font-size: clamp(1.125rem, 3vw, 1.25rem);
+}
+
+.text-fluid-xl {
+  font-size: clamp(1.25rem, 3.5vw, 1.5rem);
+}
+
+.text-fluid-2xl {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.text-fluid-3xl {
+  font-size: clamp(1.875rem, 5vw, 2.5rem);
+}
+
+.text-fluid-4xl {
+  font-size: clamp(2.25rem, 6vw, 3rem);
+}
+
+/* ===== RESPONSIVE SPACING WITH CLAMP ===== */
+.spacing-fluid-xs {
+  padding: clamp(0.25rem, 1vw, 0.5rem);
+}
+
+.spacing-fluid-sm {
+  padding: clamp(0.5rem, 2vw, 1rem);
+}
+
+.spacing-fluid-md {
+  padding: clamp(0.75rem, 2.5vw, 1.5rem);
+}
+
+.spacing-fluid-lg {
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.spacing-fluid-xl {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.spacing-fluid-2xl {
+  padding: clamp(1.5rem, 5vw, 3rem);
+}
+
+/* Margin fluid utilities */
+.margin-fluid-xs {
+  margin: clamp(0.25rem, 1vw, 0.5rem);
+}
+
+.margin-fluid-sm {
+  margin: clamp(0.5rem, 2vw, 1rem);
+}
+
+.margin-fluid-md {
+  margin: clamp(0.75rem, 2.5vw, 1.5rem);
+}
+
+.margin-fluid-lg {
+  margin: clamp(1rem, 3vw, 2rem);
+}
+
+.margin-fluid-xl {
+  margin: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/* ===== CONTAINER QUERIES SUPPORT ===== */
+@supports (container-type: inline-size) {
+  .container-query {
+    container-type: inline-size;
+  }
+
+  @container (min-width: 300px) {
+    .cq-sm {
+      font-size: 0.875rem;
+      padding: 0.5em;
+    }
+  }
+
+  @container (min-width: 500px) {
+    .cq-md {
+      font-size: 1rem;
+      padding: 1em;
+    }
+  }
+
+  @container (min-width: 700px) {
+    .cq-lg {
+      font-size: 1.125rem;
+      padding: 1.5em;
+    }
+  }
+}
+
+/* ===== ACCESSIBILITY CONSIDERATIONS ===== */
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .motion-safe {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .contrast-more {
+    border-width: 2px;
+    font-weight: 600;
+  }
+}
+
+/* Font size preferences */
+@media (prefers-reduced-data: reduce) {
+  .data-saver {
+    font-display: swap;
+  }
+}
+
+/* ===== PRINT OPTIMIZATIONS ===== */
+@media print {
+  .print-text-sm { font-size: 10pt; }
+  .print-text-base { font-size: 12pt; }
+  .print-text-lg { font-size: 14pt; }
+  .print-text-xl { font-size: 16pt; }
+  
+  .print-spacing {
+    padding: 0.5cm;
+    margin: 0.25cm;
+  }
+  
+  .print-page-break {
+    page-break-before: always;
+  }
+  
+  .print-no-break {
+    page-break-inside: avoid;
+  }
+}

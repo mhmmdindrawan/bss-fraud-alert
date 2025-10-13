@@ -1,3 +1,5 @@
+// app/lib/types.ts
+
 export interface FraudAlert {
   id: string;
   type: 'Waktu Parkir Tidak Wajar' | 'Ganti Plat Nomor' | 'Akses Manual Darurat';

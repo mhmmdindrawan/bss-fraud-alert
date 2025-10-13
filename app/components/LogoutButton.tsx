@@ -1,5 +1,4 @@
-// components/LogoutButton.tsx
-
+// app/components/LogoutButton.tsx
 "use client";
 
 import { LogOut } from 'lucide-react';
@@ -25,9 +24,10 @@ export default function LogoutButton() {
   return (
     <button
       onClick={handleLogout}
-      className="flex items-center p-2 text-sm text-red-600 rounded-full hover:bg-red-100"
+      className="p-2 text-red-600 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors"
+      aria-label="Logout"
     >
-      <LogOut size={20} />
+      <LogOut className="w-5 h-5" />
     </button>
   );
 }
